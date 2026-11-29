@@ -76,7 +76,7 @@ section{padding:96px 0;border-bottom:1px solid var(--rule)}
 .pv div{padding:30px 30px 10px 0;border-right:1px solid #34405a;margin-right:30px}.pv div:last-child{border:0}
 .pv h3{font-size:24px;margin-bottom:8px;color:#fff}.pv p{color:#c8cdd8;font-size:16px}
 /* pricing */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--card)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);background:var(--card)}
 .plan{padding:40px}.plan+.plan{border-left:1px solid var(--rule)}
 .plan.best{background:#fff;outline:2px solid var(--ink);outline-offset:-1px}
 .plan h3{font-size:28px}.price{font:500 52px Newsreader,serif;margin:14px 0 2px}.price small{font:400 16px "IBM Plex Sans";color:var(--muted)}
@@ -117,13 +117,18 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
   .feat.flip .txt{order:0}.steps,.pv{grid-template-columns:1fr}.steps div,.pv div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}
   .pv div{border-color:#34405a}.plan+.plan{border-left:0;border-top:1px solid var(--rule)}section{padding:64px 0}
 }
+#regionbox{position:fixed;inset:0;z-index:100;background:#14213acc;display:flex;align-items:center;justify-content:center;padding:16px}#regionbox[hidden]{display:none}
+#regionbox .rb{background:var(--card);color:var(--ink);max-width:520px;width:100%;padding:32px;border:1px solid var(--rule)}#regionbox h2{margin:0 0 6px}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 12px}.rbtns button{font:inherit;font-weight:600;font-size:1.05rem;padding:18px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.rbtns button:hover,.rbtns button:focus{background:var(--ink);color:var(--card)}.rbtns small{display:block;font-weight:400;font-size:.82rem;margin-top:4px;opacity:.8}
+@media (max-width:560px){.rbtns{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
   <a class="brand" href="#"><svg class="mk" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="24" fill="#1f3a5f"/><polyline points="28,84 28,40 52,66 72,48 92,32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="32" r="9" fill="#e0a43a"/></svg>MoneyScope</a>
-  <nav class="top"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="signin.html">Sign in</a><a class="btn" href="app/">Open the app</a></nav>
+  <nav class="top"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#forbusiness">For business</a><a href="#pricing">Pricing</a><a href="signin.html">Sign in</a><a href="#" class="regionbtn" data-region-open>🌍 Region</a><a class="btn" href="app/">Open the app</a></nav>
 </div></header>
 
 <main id="main">
@@ -135,21 +140,21 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
       <p class="lead">Add the statement you download from your bank. MoneyScope turns it into clear totals, charts and a monthly money check-up, in under a minute.</p>
       <div class="cta"><a class="btn" href="app/" data-checkout="monthly">Start your free trial →</a><a class="btn ghost" href="app/#sample">See it with sample data</a></div>
       <div class="trust"><span>Works with banks worldwide</span><span>No bank login, ever</span><span>Processed on your device</span><span>Cancel any time</span></div>
-      <p class="fine" style="margin-top:14px">10 days free, then $5.99/month · Cancel before day 10 and you pay nothing · Your statements never leave your device</p>
+      <p class="fine" style="margin-top:14px">10 days free, then <span data-lp="m">$5.99</span>/month · Cancel before day 10 and you pay nothing · Your statements never leave your device</p>
     </div>
     <div>
       <span class="eyebrow">An example month</span>
       <div class="ledger">
-        <div><span>Money in</span><span class="in">$4,250.00</span></div>
-        <div><span>Groceries</span><span class="out">−$1,201.40</span></div>
-        <div><span>Transport</span><span class="out">−$519.00</span></div>
-        <div><span>Moved to savings</span><span>−$500.00</span></div>
-        <div><span>Everything else</span><span class="out">−$650.32</span></div>
-        <div class="total"><span>Left over</span><span>$1,379.28</span></div>
+        <div><span>Money in</span><span class="in" data-za="R 42 500,00">$4,250.00</span></div>
+        <div><span>Groceries</span><span class="out" data-za="−R 6 840,50">−$1,201.40</span></div>
+        <div><span>Transport</span><span class="out" data-za="−R 3 215,00">−$519.00</span></div>
+        <div><span>Moved to savings</span><span data-za="−R 5 000,00">−$500.00</span></div>
+        <div><span>Everything else</span><span class="out" data-za="−R 14 920,30">−$650.32</span></div>
+        <div class="total"><span>Left over</span><span data-za="R 12 524,20">$1,379.28</span></div>
       </div>
     </div>
   </div>
-  <div class="shot"><img src="img/dashboard.webp" fetchpriority="high" alt="The MoneyScope dashboard: money in, money out, bank fees, what was left and a money check-up score of 90 out of 100" width="2720" height="1720"></div>
+  <div class="shot"><img src="img/dashboard.webp" data-za-src="img/za/dashboard.webp" fetchpriority="high" alt="The MoneyScope dashboard: money in, money out, bank fees, what was left and a money check-up score of 90 out of 100" width="2720" height="1720"></div>
   <p class="caption">The dashboard, shown with sample data. It works in your own currency. Every figure is checked against your bank's own running balance.</p>
 </div></section>
 
@@ -176,13 +181,13 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
   <div class="sh"><div><span class="eyebrow">What you get</span><h2>Clarity, not another spreadsheet.</h2></div><p>MoneyScope reads every line for you, sorts it into categories and tells you, in plain words, what happened to your money.</p></div>
   <div class="feat"><div class="txt"><span class="eyebrow">Your month in pictures</span><h3>Follow every cent from payday to the last one.</h3><p>A money-flow chart shows where your income went, category by category, and what was left.</p>
     <ul><li>Spending sorted automatically, and it learns from your fixes</li><li>Spending calendar and category bubbles</li><li>Every month, or a whole year at a glance</li></ul></div>
-    <div class="img"><img src="img/pictures.webp" alt="Money-flow chart from income to categories" loading="lazy"></div></div>
+    <div class="img"><img src="img/pictures.webp" data-za-src="img/za/pictures.webp" alt="Money-flow chart from income to categories" loading="lazy"></div></div>
   <div class="feat flip"><div class="txt"><span class="eyebrow">Money check-up</span><h3>A score out of 100, and one next step.</h3><p>Four simple tests of your money habits, scored from your own statements: spending less than you earn, keeping wants in check, staying positive every month, and a safety buffer.</p>
     <ul><li>Explained in plain words, no jargon</li><li>One practical next step each month</li></ul></div>
-    <div class="img"><img src="img/checkup.webp" alt="Money check-up showing a score of 90 out of 100 with four parts" loading="lazy"></div></div>
+    <div class="img"><img src="img/checkup.webp" data-za-src="img/za/checkup.webp" alt="Money check-up showing a score of 90 out of 100 with four parts" loading="lazy"></div></div>
   <div class="feat"><div class="txt"><span class="eyebrow">Insights & savings</span><h3>Ask your money a question.</h3><p>"What's the one thing I can cut back on?" "Which payments repeat?" Pick a question and get an answer from your own data. Compare months or whole years.</p>
     <ul><li>Possible savings, worked out from your real spending</li><li>What those savings could grow to over time</li><li>Download a summary for your records</li></ul></div>
-    <div class="img"><img src="img/insights.webp" alt="Comparisons and insights page" loading="lazy"></div></div>
+    <div class="img"><img src="img/insights.webp" data-za-src="img/za/insights.webp" alt="Comparisons and insights page" loading="lazy"></div></div>
 </div></section>
 
 <section id="all"><div class="wrap">
@@ -208,7 +213,7 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
     <tr><td>Works with</td><td>Any bank, any country</td><td>Supported banks only</td></tr>
     <tr><td>Works offline</td><td>Yes</td><td>Rarely</td></tr>
     <tr><td>Setup</td><td>About a minute</td><td>Account linking and permissions</td></tr>
-    <tr><td>Price</td><td>$5.99/month, all features</td><td>Often more, or features behind tiers</td></tr>
+    <tr><td>Price</td><td><span data-lp="m">$5.99</span>/month, all features</td><td>Often more, or features behind tiers</td></tr>
   </table></div>
 </div></section>
 
@@ -221,19 +226,32 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
   </div>
 </div></section>
 
+<section id="forbusiness"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">MoneyScope Business</span><h2>Your business bank statement, sorted before your accountant asks.</h2></div><p>Small businesses lose hours every month matching bank lines, guessing VAT and sending messy spreadsheets to the bookkeeper. Upload the business statement you already have, and MoneyScope does the sorting. Still private: nothing leaves your device.</p></div>
+  <div class="steps">
+    <div><b>1</b><h3>Sales vs expenses</h3><p>Every rand in and out, grouped into business categories: stock, salaries, rent, marketing, software, vehicle, SARS and owner drawings.</p></div>
+    <div><b>2</b><h3>VAT estimate</h3><p>VAT on sales, VAT you can claim and the estimated amount to pay at 15%, straight from the statement. A clear estimate to check against eFiling.</p></div>
+    <div><b>3</b><h3>Accountant pack</h3><p>One click gives your bookkeeper a clean spreadsheet: every transaction, its category and its VAT, with totals. No more shoebox.</p></div>
+  </div>
+  <div class="cta" style="margin-top:28px"><a class="btn" href="#pricing" data-checkout="bizMonthly">Start your 10-day free trial →</a><a class="btn ghost" href="app/?mode=business#sample">See the business demo</a></div>
+  <p class="fine" style="margin-top:12px"><span data-lp="bm">$14.99</span>/month after the free trial, or <span data-lp="by">$149.90</span>/year. VAT figures are estimates, not tax advice.</p>
+</div></section>
+
 <section id="pricing"><div class="wrap">
   <div class="sh"><div><span class="eyebrow">Pricing</span><h2>Simple. Less than one takeaway a month.</h2></div><p>Try everything free. If MoneyScope helps you find even one forgotten subscription, it pays for itself.</p></div>
   <div class="toggle" role="group" aria-label="Billing period"><button class="on" data-bill="monthly">Monthly</button><button data-bill="yearly">Yearly <span class="save">2 MONTHS FREE</span></button></div>
   <div class="plans">
-    <div class="plan"><h3>Free trial</h3><div class="price mono">$0 <small>for <span data-trial>10</span> days</small></div><p>Every feature, with your own statements. Cancel any time before day 10 and you pay nothing.</p>
+    <div class="plan"><h3>Free trial</h3><div class="price mono"><span data-za="R0">$0</span> <small>for <span data-trial>10</span> days</small></div><p>Every feature, with your own statements. Cancel any time before day 10 and you pay nothing.</p>
       <ul><li>All banks and statement types</li><li>Dashboard, charts and check-up</li><li>Insights and savings ideas</li></ul><a class="btn ghost" href="app/#sample">Try it with sample data</a></div>
     <div class="plan best"><h3>MoneyScope</h3><div class="price mono" id="pv">$5.99 <small>per month</small></div><p id="pn">Billed monthly after your free trial. Renews automatically; cancel any time.</p>
       <ul><li>Everything in the trial, without limits</li><li>Unlimited statements and accounts</li><li>Whole-year views and comparisons</li><li>New features as they launch</li></ul><a class="btn" href="app/" data-checkout="monthly" id="pbtn">Start your 10-day free trial →</a></div>
+    <div class="plan" id="business"><h3>MoneyScope Business</h3><div class="price mono" id="bpv">$14.99 <small>per month</small></div><p id="bpn">For small businesses and sole traders. Billed monthly after your free trial; cancel any time.</p>
+      <ul><li>Everything in MoneyScope</li><li>Business view: sales, expenses, net cash flow</li><li>VAT estimate (15%) from your bank statement</li><li>Accountant pack: one CSV your bookkeeper can use</li></ul><a class="btn ghost" href="app/" data-checkout="bizMonthly" id="bbtn">Start your 10-day free trial →</a></div>
   </div>
   <div class="timeline">
     <div><b>TODAY</b><p>Start free. Add your card; nothing is charged.</p></div>
     <div><b>DAYS 1 – 10</b><p>Use everything. Cancel any time in two clicks and pay nothing.</p></div>
-    <div><b>DAY 11</b><p>Your plan starts: $5.99 a month, or $59.90 a year.</p></div>
+    <div><b>DAY 11</b><p>Your plan starts: <span data-lp="m">$5.99</span> a month, or <span data-lp="y">$59.90</span> a year.</p></div>
   </div>
   <div class="promo" id="promo"><a href="#" id="promolink">Have a code (for example from Gogo)? Enter it here</a>
     <form id="promoform" autocomplete="off"><input id="promoin" aria-label="Discount code" placeholder="GOGO20" maxlength="20"><button type="submit">Apply</button></form>
@@ -254,7 +272,7 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
   <details><summary>How accurate is it?</summary><p>Every statement is checked against your bank's own running balance, and you're told if anything doesn't add up. You can correct any category, and MoneyScope remembers it.</p></details>
   <details><summary>Does it work on my phone?</summary><p>Yes. Open it in your phone's browser and add it to your home screen. It works like an app, even offline.</p></details>
   <details><summary>How do I cancel?</summary><p>Any time, in two clicks, from the link in your receipt email or the "Manage or cancel" link in the app. Cancel during the free trial and you pay nothing. Cancel later and you keep access until the end of the period you paid for.</p></details>
-  <details><summary>Which currency am I charged in?</summary><p>Plans are priced in US dollars: $5.99 a month or $59.90 a year. Your bank converts it to your own currency; some banks add a small foreign-transaction fee. MoneyScope itself reads statements in any currency.</p></details>
+  <details><summary>Which currency am I charged in?</summary><p id="curfaq">Plans are priced in US dollars: $5.99 a month or $59.90 a year. Your bank converts it to your own currency; some banks add a small foreign-transaction fee. MoneyScope itself reads statements in any currency.</p></details>
   <details><summary>Does it work in my country?</summary><p>Yes. MoneyScope reads statements from banks around the world, in many languages, date formats and number styles. If a layout is new to it, it asks you once which column is which, and remembers.</p></details>
   <details><summary>Do I need to install anything?</summary><p>No. It runs in your browser on any phone, tablet or computer. You can add it to your home screen if you'd like it to feel like an app.</p></details>
   <details><summary>Can I delete my data?</summary><p>Your statements live only on your device. Untick "Remember my statements" or clear your browser data and they're gone. We never had a copy.</p></details>
@@ -270,16 +288,21 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
 
 <footer><div class="wrap">
   <div><a class="brand" href="#"><svg class="mk" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="24" fill="#1f3a5f"/><polyline points="28,84 28,40 52,66 72,48 92,32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="32" r="9" fill="#e0a43a"/></svg>MoneyScope</a><p style="margin-top:12px;max-width:380px">Clear, private money insights from your own bank statements. Made in South Africa.</p><p style="margin-top:12px">Not financial advice. © <span id="yr"></span> MoneyScope.</p></div>
-  <div><h4>Product</h4><a href="app/">Open the app</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
+  <div><h4>Product</h4><a href="#" data-region-open class="regionbtn">🌍 Region</a><a href="app/">Open the app</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
   <div><h4>Company</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="refunds.html">Refund policy</a><a href="mailto:moneyscope.help@gmail.com">moneyscope.help@gmail.com</a></div>
 </div></footer>
+<div id="regionbox" role="dialog" aria-modal="true" aria-labelledby="regionh" hidden><div class="rb">
+  <h2 id="regionh">Where are you?</h2><p>So we can show prices and examples in your currency.</p>
+  <div class="rbtns"><button type="button" data-region="za">🇿🇦 South Africa<small>Prices and examples in rand</small></button><button type="button" data-region="world">🌍 Rest of the world<small>Prices and examples in US dollars</small></button></div>
+  <p class="fine">You can change this any time at the top or bottom of the page.</p></div></div>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
 // Paddle checkout. The token below is Paddle's public "client-side token": made to sit in website code; it can only open checkout.
-const LIVE = { token: 'live_f08c5aafed268fd6dfc2c550009', monthly: 'pri_01m83aekx6bkgc53z0zpfk7tqq', yearly: 'pri_01m83afvvdm25g2kan7afqc72q' };
+const LIVE = { token: 'live_f08c5aafed268fd6dfc2c550009', monthly: 'pri_01m83aekx6bkgc53z0zpfk7tqq', yearly: 'pri_01m83afvvdm25g2kan7afqc72q', bizMonthly: 'pri_01m8m5whkek7hdatn79dactcj3', bizYearly: 'pri_01m8m5xx3xpkqbcfzc7761jq4f' };
 // test mode (Paddle sandbox, no real money): on this computer, or with ?paddle=test in the address
 const TEST = { token: 'test_03155ad62da6992c88d1c4ba2ff', monthly: 'pri_01m83cjs6k0g0rc946tska6dmf', yearly: 'pri_01m83ckrq1gmptqjdxep8h921m' };
+TEST.bizMonthly = TEST.monthly; TEST.bizYearly = TEST.yearly;   // no Business prices in the test account yet: test checkout uses the personal ones
 const testMode = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /paddle=test/.test(location.search);
 const PADDLE = testMode ? TEST : LIVE;
 try { if (testMode) Paddle.Environment.set('sandbox');
@@ -293,11 +316,49 @@ function checkout(plan, code) {
 }
 document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => {
   const y = b.dataset.bill === 'yearly'; document.querySelectorAll('[data-bill]').forEach(x => x.classList.toggle('on', x === b));
-  document.getElementById('pv').innerHTML = y ? '$59.90 <small>per year</small>' : '$5.99 <small>per month</small>';
-  document.getElementById('pn').textContent = y ? 'That is $4.99 a month, billed yearly after your free trial. Renews automatically; cancel any time.' : 'Billed monthly after your free trial. Renews automatically; cancel any time.';
+  document.getElementById('pv').innerHTML = y ? LOC.y + ' <small>per year</small>' : LOC.m + ' <small>per month</small>';
+  document.getElementById('pn').textContent = y ? 'That is ' + LOC.ym + ' a month, billed yearly after your free trial. Renews automatically; cancel any time.' : 'Billed monthly after your free trial. Renews automatically; cancel any time.';
   document.getElementById('pbtn').dataset.checkout = y ? 'yearly' : 'monthly';
+  document.getElementById('bpv').innerHTML = y ? LOC.by + ' <small>per year</small>' : LOC.bm + ' <small>per month</small>';
+  document.getElementById('bbtn').dataset.checkout = y ? 'bizYearly' : 'bizMonthly';
 }));
 document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); checkout(a.dataset.checkout); }));
+// ---- region: South Africa (rand) or the rest of the world (US dollars). Asked once, remembered; the app reads the same choice.
+let REGION = null; try { REGION = localStorage.getItem('ms-region'); } catch (e) {}
+function setRegion(r, ask) {
+  REGION = r; try { localStorage.setItem('ms-region', r); } catch (e) {}
+  const za = r === 'za';
+  document.querySelectorAll('[data-za]').forEach(e => { if (!e.dataset.world) e.dataset.world = e.textContent; e.textContent = za ? e.dataset.za : e.dataset.world; });
+  document.querySelectorAll('[data-za-src]').forEach(e => { if (!e.dataset.worldSrc) e.dataset.worldSrc = e.getAttribute('src'); e.setAttribute('src', za ? e.dataset.zaSrc : e.dataset.worldSrc); });
+  document.querySelectorAll('.regionbtn').forEach(e => e.textContent = za ? '🇿🇦 South Africa' : '🌍 Rest of world');
+  document.querySelectorAll('a[href^="app/"]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('region', r); a.setAttribute('href', 'app/' + u.search + u.hash); });
+  document.getElementById('regionbox').hidden = true;
+  if (!ask) localPrices(za ? 'ZA' : 'US');
+}
+document.querySelectorAll('[data-region]').forEach(b => b.addEventListener('click', () => setRegion(b.dataset.region)));
+document.querySelectorAll('[data-region-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const box = document.getElementById('regionbox'); box.hidden = false; box.querySelector(`[data-region="${REGION || 'za'}"]`).focus(); }));
+// ---- local prices: Paddle shows each visitor the price for their country (rand in South Africa, dollars elsewhere).
+// Includes any sales tax Paddle adds, so the number shown is what the visitor pays. If the lookup fails, dollars stay.
+let LOC = { m: '$5.99', y: '$59.90', ym: '$4.99', gf: '$47.92', bm: '$14.99', by: '$149.90', cur: 'USD' };
+function fmtMoney(minor, cur) { const v = minor / 100;
+  if (cur === 'ZAR') return 'R' + (Number.isInteger(v) ? v.toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
+async function localPrices(country) {
+  try {
+    const r = await Paddle.PricePreview(Object.assign({ items: [{ priceId: PADDLE.monthly, quantity: 1 }, { priceId: PADDLE.yearly, quantity: 1 }, { priceId: PADDLE.bizMonthly, quantity: 1 }, { priceId: PADDLE.bizYearly, quantity: 1 }] }, country ? { address: { countryCode: country } } : {}));
+    const d = r.data, cur = d.currencyCode, L = d.details.lineItems, m = +L[0].totals.total, y = +L[1].totals.total;
+    if (!m || !y) return;
+    LOC = { m: fmtMoney(m, cur), y: fmtMoney(y, cur), ym: fmtMoney(Math.round(y / 12), cur), gf: fmtMoney(Math.round(y * 0.8), cur), bm: fmtMoney(+L[2].totals.total, cur), by: fmtMoney(+L[3].totals.total, cur), cur };
+    document.querySelectorAll('[data-lp]').forEach(e => e.textContent = LOC[e.dataset.lp]);
+    document.querySelector('[data-bill].on')?.click() || (document.getElementById('pv').innerHTML = LOC.m + ' <small>per month</small>');
+    const f = document.getElementById('curfaq'); if (!f.dataset.usd) f.dataset.usd = f.textContent; if (cur === 'USD') f.textContent = f.dataset.usd; else if (f) f.textContent = 'You see prices in your own currency: ' + LOC.m + ' a month or ' + LOC.y + ' a year, including any tax. You are charged in that currency, so there is no foreign-transaction fee. MoneyScope itself reads statements in any currency.';
+    if (PROMO) applyCode(PROMO);
+  } catch (e) {}
+}
+{ const qc = new URLSearchParams(location.search).get('country');
+  if (qc) localPrices(qc);                                   // ?country=ZA previews another country's price
+  else if (REGION === 'za' || REGION === 'world') setRegion(REGION);
+  else { document.getElementById('regionbox').hidden = false; localPrices(); } }
 // ---- Discount codes (one place to add more). Each code points to its own Paddle price (so it can have its own trial)
 // and the Paddle discount with the same code. Paddle checks the code again at checkout, so this list only decides what we show.
 const CODES = {
@@ -312,7 +373,7 @@ function applyCode(raw) {
   document.getElementById('promo').classList.add('open'); document.getElementById('promoin').value = code;
   if (!c) { PROMO = null; m.innerHTML = '<span class="bad">That code isn\'t valid. Check the spelling, or start the normal free trial above.</span>'; return; }
   PROMO = code;
-  m.innerHTML = '<div class="ok"><b>' + code + ' applied:</b> ' + c.label + '.<br>' + c.first + '. Yearly plan only. Cancel any time during the trial and you pay nothing.<br><br><a class="btn" href="#" id="promogo">Start your ' + c.trial + '-day free trial →</a></div>';
+  m.innerHTML = '<div class="ok"><b>' + code + ' applied:</b> ' + c.label + '.<br>' + (LOC.cur === 'USD' ? c.first : LOC.gf + ' for your first year (normally ' + LOC.y + '), then ' + LOC.y + ' a year') + '. Yearly plan only. Cancel any time during the trial and you pay nothing.<br><br><a class="btn" href="#" id="promogo">Start your ' + c.trial + '-day free trial →</a></div>';
   document.getElementById('promogo').addEventListener('click', e => { e.preventDefault(); checkout(c.plan, code); });
 }
 document.getElementById('promolink').addEventListener('click', e => { e.preventDefault(); document.getElementById('promo').classList.add('open'); document.getElementById('promoin').focus(); });
