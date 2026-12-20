@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyScope Business: profit, VAT estimate and accountant pack from your bank statement</title>
+<meta name="description" content="For South African small businesses: upload your business bank statement and see profit, a VAT estimate per SARS period and a ready accountant pack. Private: nothing leaves your device.">
+<meta property="og:title" content="MoneyScope Business"><meta property="og:image" content="https://moneyscope.co.za/email-1-vat-profit.jpg"><meta property="og:url" content="https://moneyscope.co.za/business.html">
+<link rel="canonical" href="https://moneyscope.co.za/business.html">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f3ec;--paper2:#efeadf;--card:#fffdf8;--ink:#14213a;--ink2:#3b475e;--muted:#6b7385;--rule:#dcd5c6;--brass:#a8741a;--green:#1f7a5a;--red:#a83a2c;--navy:#1f3a5f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.08}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;padding:14px 22px;border-radius:2px;border:1px solid var(--ink);transition:background .2s}
+.btn:hover{background:var(--navy)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--paper2)}
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px Newsreader,serif}
+.brand i{display:grid;place-items:center;width:30px;height:30px;background:var(--navy);color:#fff;font:500 18px Newsreader,serif;font-style:normal;border-radius:3px}
+nav.top{display:flex;gap:28px;align-items:center;font-size:15px}
+nav.top a{text-decoration:none;color:var(--ink2)}nav.top a:hover{color:var(--ink)}
+nav.top .btn{padding:9px 16px;color:var(--paper)}
+/* hero */
+.hero{padding:88px 0 40px;border-bottom:1px solid var(--rule)}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(44px,6vw,76px);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--navy)}
+.hero p.lead{font-size:20px;color:var(--ink2);max-width:520px}
+.hero .cta{display:flex;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+.hero .fine{font-size:14px;color:var(--muted)}
+.ledger{border-top:2px solid var(--ink);margin-top:8px}
+.ledger div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.ledger div span:last-child{font-family:"IBM Plex Mono",monospace}
+.ledger .in{color:var(--green)}.ledger .out{color:var(--red)}
+.ledger .total{border-bottom:2px solid var(--ink);font-weight:600}
+.shot{margin-top:56px;border:1px solid var(--rule);background:var(--card);padding:10px;box-shadow:0 30px 60px -30px rgba(20,33,58,.35)}
+.shot img{display:block;width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted);margin-top:12px}
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--rule)}
+.sh{display:grid;grid-template-columns:1fr 2fr;gap:56px;margin-bottom:48px}
+.sh h2{font-size:clamp(32px,4vw,48px)}
+.sh p{color:var(--ink2);font-size:18px;align-self:end}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.steps div{padding:28px 28px 8px 0;border-right:1px solid var(--rule);margin-right:28px}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font:500 44px Newsreader,serif;color:var(--brass);margin-bottom:6px}
+.steps h3{font-size:24px;margin-bottom:8px}.steps p{color:var(--ink2);font-size:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:40px 0;border-top:1px solid var(--rule)}
+.feat:first-of-type{border-top:0}
+.feat.flip .txt{order:2}
+.feat h3{font-size:32px;margin:12px 0 14px}.feat p{color:var(--ink2)}
+.feat ul{list-style:none;padding:0;margin-top:18px}.feat li{padding:9px 0;border-top:1px solid var(--rule);font-size:15px}
+.feat li::before{content:"—";color:var(--brass);margin-right:10px}
+.feat .img{border:1px solid var(--rule);background:var(--card);padding:8px}.feat .img img{width:100%;display:block}
+/* privacy band */
+.dark{background:var(--ink);color:var(--paper);border-bottom:0}
+.dark .eyebrow{color:#d9a84e}
+.dark .sh p{color:#c8cdd8}
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #34405a}
+.pv div{padding:30px 30px 10px 0;border-right:1px solid #34405a;margin-right:30px}.pv div:last-child{border:0}
+.pv h3{font-size:24px;margin-bottom:8px;color:#fff}.pv p{color:#c8cdd8;font-size:16px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 14px}
+.pick a{display:block;text-decoration:none;border:1px solid var(--rule);background:var(--card);padding:16px 18px;border-radius:3px;color:var(--ink)}
+.pick a:hover{border-color:var(--ink)}
+.pick a.b{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick b{display:block;font:500 21px Newsreader,serif}.pick small{display:block;font-size:13px;opacity:.8;margin:2px 0 8px}.pick span{font-weight:600;font-size:15px}
+@media(max-width:600px){.pick{grid-template-columns:1fr}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);background:var(--card)}
+.plan{padding:40px}.plan+.plan{border-left:1px solid var(--rule)}
+.plan.best{background:#fff;outline:2px solid var(--ink);outline-offset:-1px}
+.plan h3{font-size:28px}.price{font:500 52px Newsreader,serif;margin:14px 0 2px}.price small{font:400 16px "IBM Plex Sans";color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px}.plan li{padding:9px 0;border-top:1px solid var(--rule);font-size:15px}
+.promo{margin:22px 0 0;font-size:15px}.promo a:not(.btn){color:var(--ink)}.promo form{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}.promo.open form{display:flex}.promo input{font:500 16px "IBM Plex Mono",monospace;text-transform:uppercase;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;width:180px}.promo button{padding:10px 18px;border-radius:8px;border:0;background:var(--ink);color:#fff;font:600 15px "IBM Plex Sans";cursor:pointer}.promo .msg{margin-top:10px}.promo .ok{border:2px solid var(--green);border-radius:10px;padding:16px;background:#fff}.promo .bad{color:#b3261e}
+.plan li::before{content:"✓";color:var(--green);margin-right:10px;font-weight:600}
+/* faq */
+details{border-top:1px solid var(--rule);padding:20px 0}details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:500 22px Newsreader,serif;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--brass);font-family:"IBM Plex Mono"}details[open] summary::after{content:"–"}
+details p{color:var(--ink2);margin-top:12px;max-width:760px}
+.final{text-align:center;padding:110px 0}
+.final h2{font-size:clamp(36px,5vw,60px);margin:14px 0 26px}
+footer{padding:44px 0 60px;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h4{font:500 12px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+footer a{display:block;text-decoration:none;margin:6px 0}footer a:hover{color:var(--ink)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:9}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:var(--ink2)}.trust span::before{content:"✓";color:var(--green);margin-right:8px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}.stats div{padding:26px 24px 6px 0;border-right:1px solid var(--rule);margin-right:24px}.stats div:last-child{border:0}
+.stats b{display:block;font:500 44px Newsreader,serif;color:var(--navy)}.stats p{color:var(--ink2);font-size:15px}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}.grid8 div{padding:24px 22px 22px 0;border-bottom:1px solid var(--rule)}
+.grid8 h3{font-size:21px;margin-bottom:6px}.grid8 p{color:var(--ink2);font-size:15px}.grid8 i{font:500 12px "IBM Plex Mono";color:var(--brass);font-style:normal;display:block;margin-bottom:10px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}table.cmp th,table.cmp td{padding:14px 16px;border-bottom:1px solid var(--rule);text-align:left}
+table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}table.cmp td:nth-child(2){font-weight:600;color:var(--green)}table.cmp td:nth-child(3){color:var(--muted)}
+.toggle{display:inline-flex;border:1px solid var(--ink);margin-bottom:22px}.toggle button{font:500 14px "IBM Plex Sans";background:transparent;border:0;padding:9px 18px;cursor:pointer;color:var(--ink)}.toggle button.on{background:var(--ink);color:var(--paper)}
+.save{font:500 11px "IBM Plex Mono";background:#e9dcc0;color:#6b4a0f;padding:3px 7px;margin-left:6px;letter-spacing:.04em}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--rule)}.timeline div{padding:18px 18px 0 0}.timeline b{font:500 13px "IBM Plex Mono";color:var(--brass);display:block;margin-bottom:4px}.timeline p{font-size:15px;color:var(--ink2)}
+.promise{margin-top:18px;font-size:14px;color:var(--ink2)}.promise b{color:var(--ink)}
+.device{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}.device ol{padding-left:20px}.device li{padding:8px 0;color:var(--ink2)}
+@media (max-width:860px){.stats,.grid8,.timeline,.device{grid-template-columns:1fr 1fr}.stats div{border-right:0;margin-right:0}}
+@media (max-width:560px){.stats,.grid8,.timeline,.device{grid-template-columns:1fr}table.cmp th,table.cmp td{padding:10px 8px;font-size:14px}}
+@media (max-width:860px){
+  nav.top a:not(.btn){display:none}
+  .hero{padding-top:56px}.hero .grid,.sh,.feat,.plans,footer .wrap{grid-template-columns:1fr;gap:28px}
+  .feat.flip .txt{order:0}.steps,.pv{grid-template-columns:1fr}.steps div,.pv div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}
+  .pv div{border-color:#34405a}.plan+.plan{border-left:0;border-top:1px solid var(--rule)}section{padding:64px 0}
+}
+#regionbox{position:fixed;inset:0;z-index:100;background:#14213acc;display:flex;align-items:center;justify-content:center;padding:16px}#regionbox[hidden]{display:none}
+#regionbox .rb{background:var(--card);color:var(--ink);max-width:520px;width:100%;padding:32px;border:1px solid var(--rule)}#regionbox h2{margin:0 0 6px}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 12px}.rbtns button{font:inherit;font-weight:600;font-size:1.05rem;padding:18px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.rbtns button:hover,.rbtns button:focus{background:var(--ink);color:var(--card)}.rbtns small{display:block;font-weight:400;font-size:.82rem;margin-top:4px;opacity:.8}
+@media (max-width:560px){.rbtns{grid-template-columns:1fr}}
+</style>
+<style>.bshot{border:1px solid var(--rule);background:var(--card);padding:8px;margin:0 0 10px}.bshot img{display:block;width:100%;height:auto}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}@media(max-width:800px){.gal{grid-template-columns:1fr}.sh{grid-template-columns:1fr;gap:14px}.steps{grid-template-columns:1fr}.steps div{border-right:0;margin-right:0}}
+.ok li{list-style:none;padding:9px 0;border-top:1px solid var(--rule)}.ok{padding:0;max-width:640px}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><svg class="mk" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="24" fill="#1f3a5f"/><polyline points="28,84 28,40 52,66 72,48 92,32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="32" r="9" fill="#e0a43a"/></svg>MoneyScope</a>
+  <nav class="top"><a href="./#how">How it works</a><a href="./#features">Features</a><a href="./#privacy">Privacy</a><a href="business.html">For business</a><a href="./#pricing">Pricing</a><a href="signin.html">Sign in</a><a class="btn" href="app/">Open the app</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">MoneyScope Business · for South African small businesses</span>
+  <h1>Your profit and VAT, straight from your <em>bank statement.</em></h1>
+  <p class="lead">Upload the business statement you already download from FNB, Standard Bank, Absa, Nedbank, Capitec or Investec. In about a minute you see your profit, a VAT estimate for each SARS period, and a pack you can send to your accountant.</p>
+  <div class="cta"><a class="btn" href="./?start=business">Start Business trial: 10 days free →</a><a class="btn ghost" href="app/?mode=business#sample">See the business demo</a></div>
+  <p class="fine">No card charged during the trial · Cancel any time · Your statements never leave your device · Price shown at checkout</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">What you get</span><h2>Three answers every month.</h2></div><p>Built for owner-run businesses: guesthouses, salons, practices, cafés, studios, trades and sole traders.</p></div>
+  <div class="steps">
+    <div><b>1</b><h3>Your profit</h3><p>Sales, business expenses and owner drawings kept apart, sorted into categories like stock, salaries, rent, fuel and SARS.</p></div>
+    <div><b>2</b><h3>Your VAT estimate</h3><p>Output and input VAT per two-month SARS period at 15%, with exports, exempt sales, credit notes and supplier refunds handled.</p></div>
+    <div><b>3</b><h3>Accountant pack</h3><p>One spreadsheet with every transaction sorted and totalled, plus how close you are to the R2,3 million VAT registration limit.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">See it</span><h2>Real screens, in rand.</h2></div><p>From the built-in sample coffee shop. Your own figures appear the same way.</p></div>
+  <div class="gal">
+    <div><div class="bshot"><img src="email-1-vat-profit.jpg" alt="Sales R80 035,92, expenses R49 028,16, profit R31 007,76 and estimated VAT R14 082,14" loading="lazy"></div><p class="caption">Profit for the month and the VAT estimate.</p></div>
+    <div><div class="bshot"><img src="email-2-where-money-went.jpg" alt="Business expenses by category in rand" loading="lazy"></div><p class="caption">Every rand sorted into business categories.</p></div>
+    <div><div class="bshot"><img src="email-4-threshold-accountant.jpg" alt="Progress to the R2,3 million VAT limit and accountant pack download" loading="lazy"></div><p class="caption">VAT limit tracker and one-click accountant pack.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Business or Personal?</span><h2>Pick the plan that fits.</h2></div><p>Business includes everything in Personal. Use Personal for household money; use Business if you need profit, VAT and an accountant pack.</p></div>
+  <ul class="ok"><li><b>Business:</b> profit, VAT estimate per SARS period, VAT limit tracker, accountant pack, plus all Personal features.</li><li><b>Personal:</b> spending, budgets, goals and subscriptions for your own money. <a href="./#pricing">See Personal</a></li><li><b>Private:</b> statements are read in your browser and never uploaded. No bank login.</li><li><b>Honest:</b> VAT and profit figures are estimates to check with your accountant, not tax advice.</li></ul>
+  <div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="./?start=business">Start Business trial →</a><a class="btn ghost" href="mailto:moneyscope.help@gmail.com">Questions? Email us</a></div>
+</div></section>
+</main>
+<footer style="padding:40px 0;font-size:14px;color:var(--muted)"><div class="wrap"><a href="./">MoneyScope home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a></div></footer>
+</body></html>
