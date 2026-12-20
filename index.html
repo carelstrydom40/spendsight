@@ -75,6 +75,12 @@ section{padding:96px 0;border-bottom:1px solid var(--rule)}
 .pv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #34405a}
 .pv div{padding:30px 30px 10px 0;border-right:1px solid #34405a;margin-right:30px}.pv div:last-child{border:0}
 .pv h3{font-size:24px;margin-bottom:8px;color:#fff}.pv p{color:#c8cdd8;font-size:16px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 14px}
+.pick a{display:block;text-decoration:none;border:1px solid var(--rule);background:var(--card);padding:16px 18px;border-radius:3px;color:var(--ink)}
+.pick a:hover{border-color:var(--ink)}
+.pick a.b{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick b{display:block;font:500 21px Newsreader,serif}.pick small{display:block;font-size:13px;opacity:.8;margin:2px 0 8px}.pick span{font-weight:600;font-size:15px}
+@media(max-width:600px){.pick{grid-template-columns:1fr}}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);background:var(--card)}
 .plan{padding:40px}.plan+.plan{border-left:1px solid var(--rule)}
@@ -128,7 +134,7 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
   <a class="brand" href="#"><svg class="mk" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="24" fill="#1f3a5f"/><polyline points="28,84 28,40 52,66 72,48 92,32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="32" r="9" fill="#e0a43a"/></svg>MoneyScope</a>
-  <nav class="top"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#forbusiness">For business</a><a href="#pricing">Pricing</a><a href="signin.html">Sign in</a><a href="#" class="regionbtn" data-region-open>🌍 Region</a><a class="btn" href="app/">Open the app</a></nav>
+  <nav class="top"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="business.html">For business</a><a href="#pricing">Pricing</a><a href="signin.html">Sign in</a><a href="#" class="regionbtn" data-region-open>🌍 Region</a><a class="btn" href="app/">Open the app</a></nav>
 </div></header>
 
 <main id="main">
@@ -138,9 +144,11 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
       <span class="eyebrow">Clarity for your money</span>
       <h1>See exactly where your money <em>goes.</em></h1>
       <p class="lead">Add the statement you download from your bank. MoneyScope turns it into clear totals, charts and a monthly money check-up, in under a minute.</p>
-      <div class="cta"><a class="btn" href="app/" data-checkout="monthly">Start your free trial →</a><a class="btn ghost" href="app/#sample">See it with sample data</a></div>
+      <p style="margin-top:26px;font-weight:600">Start your 10-day free trial. Who is it for?</p>
+      <div class="pick"><a href="app/" data-checkout="monthly"><b>Personal</b><small>Your own spending, budgets and goals · <span data-lp="m">$5.99</span>/month</small><span>Start Personal trial →</span></a><a class="b" href="business.html"><b>Business</b><small>Profit, VAT estimate, accountant pack · <span data-lp="bm">$14.99</span>/month</small><span>See Business →</span></a></div>
+      <p><a href="app/#sample" style="font-size:15px">Or look around with sample data first</a></p>
       <div class="trust"><span>Works with banks worldwide</span><span>No bank login, ever</span><span>Processed on your device</span><span>Cancel any time</span></div>
-      <p class="fine" style="margin-top:14px">10 days free, then <span data-lp="m">$5.99</span>/month · Cancel before day 10 and you pay nothing · Your statements never leave your device</p>
+      <p class="fine" style="margin-top:14px">10 days free on either plan · Cancel before day 10 and you pay nothing · Your statements never leave your device</p>
     </div>
     <div>
       <span class="eyebrow">An example month</span>
@@ -233,7 +241,7 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
     <div><b>2</b><h3>VAT estimate</h3><p>VAT on sales, VAT you can claim and the estimated amount to pay at 15%, straight from the statement. A clear estimate to check against eFiling.</p></div>
     <div><b>3</b><h3>Accountant pack</h3><p>One click gives your bookkeeper a clean spreadsheet: every transaction, its category and its VAT, with totals. No more shoebox.</p></div>
   </div>
-  <div class="cta" style="margin-top:28px"><a class="btn" href="#pricing" data-checkout="bizMonthly">Start your 10-day free trial →</a><a class="btn ghost" href="app/?mode=business#sample">See the business demo</a></div>
+  <div class="cta" style="margin-top:28px"><a class="btn" href="#pricing" data-checkout="bizMonthly">Start Business trial →</a><a class="btn ghost" href="business.html">More about Business</a><a class="btn ghost" href="app/?mode=business#sample">See the business demo</a></div>
   <p class="fine" style="margin-top:12px"><span data-lp="bm">$14.99</span>/month after the free trial, or <span data-lp="by">$149.90</span>/year. VAT figures are estimates, not tax advice.</p>
 </div></section>
 
@@ -241,12 +249,12 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
   <div class="sh"><div><span class="eyebrow">Pricing</span><h2>Simple. Less than one takeaway a month.</h2></div><p>Try everything free. If MoneyScope helps you find even one forgotten subscription, it pays for itself.</p></div>
   <div class="toggle" role="group" aria-label="Billing period"><button class="on" data-bill="monthly">Monthly</button><button data-bill="yearly">Yearly <span class="save">2 MONTHS FREE</span></button></div>
   <div class="plans">
-    <div class="plan"><h3>Free trial</h3><div class="price mono"><span data-za="R0">$0</span> <small>for <span data-trial>10</span> days</small></div><p>Every feature, with your own statements. Cancel any time before day 10 and you pay nothing.</p>
+    <div class="plan"><h3>Free trial</h3><div class="price mono"><span data-za="R0">$0</span> <small>for <span data-trial>10</span> days</small></div><p>Every feature of the plan you pick, Personal or Business, with your own statements. Cancel any time before day 10 and you pay nothing.</p>
       <ul><li>All banks and statement types</li><li>Dashboard, charts and check-up</li><li>Insights and savings ideas</li></ul><a class="btn ghost" href="app/#sample">Try it with sample data</a></div>
-    <div class="plan best"><h3>MoneyScope</h3><div class="price mono" id="pv">$5.99 <small>per month</small></div><p id="pn">Billed monthly after your free trial. Renews automatically; cancel any time.</p>
-      <ul><li>Everything in the trial, without limits</li><li>Unlimited statements and accounts</li><li>Whole-year views and comparisons</li><li>New features as they launch</li></ul><a class="btn" href="app/" data-checkout="monthly" id="pbtn">Start your 10-day free trial →</a></div>
+    <div class="plan best"><h3>MoneyScope Personal</h3><div class="price mono" id="pv">$5.99 <small>per month</small></div><p id="pn">Billed monthly after your free trial. Renews automatically; cancel any time.</p>
+      <ul><li>Everything in the trial, without limits</li><li>Unlimited statements and accounts</li><li>Whole-year views and comparisons</li><li>New features as they launch</li></ul><a class="btn" href="app/" data-checkout="monthly" id="pbtn">Start Personal trial →</a></div>
     <div class="plan" id="business"><h3>MoneyScope Business</h3><div class="price mono" id="bpv">$14.99 <small>per month</small></div><p id="bpn">For small businesses and sole traders. Billed monthly after your free trial; cancel any time.</p>
-      <ul><li>Everything in MoneyScope</li><li>Business view: sales, expenses, net cash flow</li><li>VAT estimate (15%) from your bank statement</li><li>Accountant pack: one CSV your bookkeeper can use</li></ul><a class="btn ghost" href="app/" data-checkout="bizMonthly" id="bbtn">Start your 10-day free trial →</a></div>
+      <ul><li>Everything in Personal</li><li>Business view: sales, expenses, net cash flow</li><li>VAT estimate (15%) from your bank statement</li><li>Accountant pack: one CSV your bookkeeper can use</li></ul><a class="btn" href="app/" data-checkout="bizMonthly" id="bbtn">Start Business trial →</a></div>
   </div>
   <div class="timeline">
     <div><b>TODAY</b><p>Start free. Add your card; nothing is charged.</p></div>
@@ -282,7 +290,7 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
 <section class="final"><div class="wrap">
   <span class="eyebrow">Ready when you are</span>
   <h2>Know where your money goes,<br>starting this month.</h2>
-  <a class="btn" href="app/" data-checkout="monthly">Start your free trial →</a>
+  <div class="cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="app/" data-checkout="monthly">Start Personal trial →</a><a class="btn" href="app/" data-checkout="bizMonthly">Start Business trial →</a></div>
 </div></section>
 </main>
 
@@ -378,6 +386,7 @@ function applyCode(raw) {
 }
 document.getElementById('promolink').addEventListener('click', e => { e.preventDefault(); document.getElementById('promo').classList.add('open'); document.getElementById('promoin').focus(); });
 document.getElementById('promoform').addEventListener('submit', e => { e.preventDefault(); applyCode(document.getElementById('promoin').value); });
+{ const st = new URLSearchParams(location.search).get('start'); if (st === 'business' || st === 'personal') setTimeout(() => checkout(st === 'business' ? 'bizMonthly' : 'monthly'), 600); }
 // links like moneyscope.co.za/?code=GOGO20 fill the code in and jump to pricing
 { const q = new URLSearchParams(location.search).get('code'); if (q) { applyCode(q); setTimeout(() => document.getElementById('pricing').scrollIntoView(), 200); } }
 
