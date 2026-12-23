@@ -40,6 +40,9 @@ nav.top .btn{padding:9px 16px;color:var(--paper)}
 .hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:end}
 .hero h1{font-size:clamp(44px,6vw,76px);margin:18px 0 22px}
 .hero h1 em{font-style:italic;color:var(--navy)}
+/* the word "goes" goes: it floats to the top right and comes back */
+#goes{position:relative;display:inline-block;cursor:pointer;-webkit-tap-highlight-color:transparent}#goes span{position:relative;display:inline-block;z-index:6;will-change:transform}
+#goes::before{content:"goes.";content:"goes." / "";position:absolute;left:0;top:0;opacity:0;transition:opacity .3s}#goes.away::before{opacity:.16}#goes.away span{pointer-events:none}
 .hero p.lead{font-size:20px;color:var(--ink2);max-width:520px}
 .hero .cta{display:flex;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
 .hero .fine{font-size:14px;color:var(--muted)}
@@ -142,7 +145,7 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
   <div class="grid">
     <div>
       <span class="eyebrow">Clarity for your money</span>
-      <h1>See exactly where your money <em>goes.</em></h1>
+      <h1>See exactly where your money <em id="goes"><span>goes.</span></em></h1>
       <p class="lead">Add the statement you download from your bank. MoneyScope turns it into clear totals, charts and a monthly money check-up, in under a minute.</p>
       <p style="margin-top:26px;font-weight:600">Start your 10-day free trial. Who is it for?</p>
       <div class="pick"><a href="app/" data-checkout="monthly"><b>Personal</b><small>Your own spending, budgets and goals · <span data-lp="m">$5.99</span>/month</small><span>Start Personal trial →</span></a><a class="b" href="business.html"><b>Business</b><small>Profit, VAT estimate, accountant pack · <span data-lp="bm">$14.99</span>/month</small><span>See Business →</span></a></div>
@@ -390,6 +393,23 @@ document.getElementById('promoform').addEventListener('submit', e => { e.prevent
 // links like moneyscope.co.za/?code=GOGO20 fill the code in and jump to pricing
 { const q = new URLSearchParams(location.search).get('code'); if (q) { applyCode(q); setTimeout(() => document.getElementById('pricing').scrollIntoView(), 200); } }
 
+</script>
+<script>
+// The word "goes" floats to the top right of the screen and drops back. Plays once, then on hover or tap. Off for people who prefer less motion.
+(()=>{ const box=document.getElementById('goes'), w=box&&box.firstElementChild; if(!w||!w.animate||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let busy=false;
+  const go=()=>{ if(busy) return; const a=w.getBoundingClientRect(); if(a.bottom<0||a.top>innerHeight) return; busy=true; box.classList.add('away');
+    const s=.6, W=document.documentElement.clientWidth, x=W-22-a.width*s/2-(a.left+a.width/2), y=document.querySelector('header').getBoundingClientRect().bottom+14+a.height*s/2-(a.top+a.height/2), k=(f,g,r,z)=>`translate(${x*f}px,${y*g}px) rotate(${r}deg) scale(${z})`;
+    w.animate([
+      {transform:k(0,0,0,1),offset:0,easing:'ease-in-out'},{transform:k(0,.04,-7,1.05),offset:.08,easing:'ease-in-out'},
+      {transform:k(.35,.22,9,.92),offset:.22,easing:'ease-in-out'},{transform:k(.6,.62,-9,.78),offset:.35,easing:'ease-in-out'},
+      {transform:k(1,1,6,s),offset:.5,easing:'ease-in-out'},{transform:k(1,1.02,-4,s),offset:.6,easing:'ease-in'},
+      {transform:k(0,0,0,1),offset:.84,easing:'ease-out'},{transform:'translate(0,-14px) rotate(-2deg)',offset:.91,easing:'ease-in'},{transform:'none',offset:1}
+    ],{duration:3400}).finished.catch(()=>{}).then(()=>{ busy=false; box.classList.remove('away'); }); };
+  box.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') go(); }); box.addEventListener('click',go);
+  // first play: wait until the page is really visible and the country question, if shown, is answered
+  const t=setInterval(()=>{ const m=document.getElementById('regionbox'); if(document.hidden||(m&&!m.hidden)) return; clearInterval(t); setTimeout(go,300); },900);
+})();
 </script>
 </body>
 </html>
