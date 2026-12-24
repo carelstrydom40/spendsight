@@ -1,0 +1,11 @@
+# Cloudflare Pages only (GitHub ignores this file). Keeps every .html address working as it is, without a jump to a shorter address.
+/about.html /about 200
+/business.html /business 200
+/email-business.html /email-business 200
+/privacy.html /privacy 200
+/refunds.html /refunds 200
+/signin.html /signin 200
+/terms.html /terms 200
+/google01b769af9f88d33c.html /google01b769af9f88d33c 200
+/index.html / 200
+/app/index.html /app/ 200
