@@ -128,12 +128,21 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
 <style>.bshot{border:1px solid var(--rule);background:var(--card);padding:8px;margin:0 0 10px}.bshot img{display:block;width:100%;height:auto}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}@media(max-width:800px){.gal{grid-template-columns:1fr}.sh{grid-template-columns:1fr;gap:14px}.steps{grid-template-columns:1fr}.steps div{border-right:0;margin-right:0}}
 .ok li{list-style:none;padding:9px 0;border-top:1px solid var(--rule)}.ok{padding:0;max-width:640px}@media(max-width:800px){.hero .grid{grid-template-columns:1fr}}</style>
+<style>
+/* menu on phones and small screens */
+.menubtn{display:none;font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px;padding:9px 14px;cursor:pointer}
+#mnav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--ink);max-height:calc(100svh - 66px);overflow-y:auto}#mnav[hidden]{display:none}
+#mnav a{display:block;text-decoration:none;padding:9px 0;font-size:18px;border-bottom:1px solid var(--rule)}#mnav a:last-child{border:0}#mnav .wrap{display:block;height:auto;padding-top:8px;padding-bottom:14px}
+@media (max-width:1080px){nav.top{gap:10px}nav.top a:not(.btn){display:none}.menubtn{display:block}}
+@media (min-width:1081px){#mnav{display:none}}
+#mnav .app{display:none}@media (max-width:560px){nav.top .btn{display:none}#mnav .app{display:block;font-weight:600}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="#"><svg class="mk" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="24" fill="#1f3a5f"/><polyline points="28,84 28,40 52,66 72,48 92,32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="32" r="9" fill="#e0a43a"/></svg>MoneyScope</a>
-  <nav class="top"><a href="./#how">How it works</a><a href="./#features">Features</a><a href="./#privacy">Privacy</a><a href="business.html">For business</a><a href="./#pricing">Pricing</a><a href="signin.html">Sign in</a><a class="btn" href="app/">Open the app</a></nav>
-</div></header>
+  <nav class="top"><a href="./#how">How it works</a><a href="./#features">Features</a><a href="./#privacy">Privacy</a><a href="business.html">For business</a><a href="./#pricing">Pricing</a><a href="signin.html">Sign in</a><a class="btn" href="app/">Open the app</a><button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></nav>
+</div><nav id="mnav" aria-label="All sections" hidden><div class="wrap"><a class="app" href="app/">Open the app</a><a href="./#month">Where a salary goes</a><a href="./#how">How it works</a><a href="./#features">Features</a><a href="./#all">Everything it does</a><a href="./#compare">Why MoneyScope</a><a href="./#privacy">Privacy</a><a href="business.html">For business</a><a href="./#pricing">Pricing</a><a href="./#device">Put it on your phone</a><a href="./#faq">Questions</a><a href="signin.html">Sign in</a></div></nav></header>
 <main>
 <section class="hero"><div class="wrap"><div class="grid" style="align-items:center">
   <div><span class="eyebrow">About us</span>
@@ -155,4 +164,9 @@ table.cmp th{font:500 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:up
 </div></section>
 </main>
 <footer style="padding:40px 0;font-size:14px;color:var(--muted)"><div class="wrap"><a href="./">MoneyScope home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a></div></footer>
+<script>
+// the menu on phones and small screens (the same as on the home page)
+(()=>{ const nav=document.getElementById('mnav'), btn=document.getElementById('menubtn'), open=o=>{ nav.hidden=!o; btn.setAttribute('aria-expanded',o); btn.textContent=o?'Close':'Menu'; };
+  btn.onclick=()=>open(nav.hidden); nav.addEventListener('click',e=>{ if(e.target.closest('a')) open(false); }); addEventListener('keydown',e=>{ if(e.key==='Escape'&&!nav.hidden){ open(false); btn.focus(); } }); })();
+</script>
 </body></html>
