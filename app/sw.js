@@ -1,6 +1,6 @@
 // MoneyScope offline support: keeps a copy of the app so it opens without internet.
 // Bump VERSION on every build (build.py does this) so phones pick up the new version.
-const VERSION='ms-1798103511', FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const VERSION='ms-1798650385', FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','fonts/newsreader.woff2','fonts/newsreader-italic.woff2','fonts/plex-sans.woff2'];
 // the PDF and Excel readers are saved too, in their own store so they are not downloaded again with every new version.
 // The photo reader is bigger: the app saves it once someone can use their own files. New reader files? Change the store's name here and in app.html.
 const READERS='ms-readers-1', SMALL=['readers/pdf.min.js','readers/pdf.worker.min.js','readers/xlsx.full.min.js'];
@@ -11,4 +11,4 @@ self.addEventListener('fetch',e=>{ const u=new URL(e.request.url); if(e.request.
   // readers never change: the saved copy first
   if(u.pathname.includes('/readers/')){ e.respondWith(caches.open(READERS).then(async c=>{ const hit=await c.match(u.href); if(hit) return hit; const r=await fetch(u.href); if(r.ok) c.put(u.href,r.clone()).catch(()=>{}); return r; })); return; }
   // everything else: network first (always the newest version when online), the saved copy when offline
-  e.respondWith(fetch(e.request).then(r=>{ const c=r.clone(); caches.open(VERSION).then(x=>x.put(e.request,c)); return r; }).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html')))); });
+  e.respondWith(fetch(e.request).then(r=>{ if(r.ok){ const c=r.clone(); caches.open(VERSION).then(x=>x.put(e.request,c)).catch(()=>{}); } return r; }).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html')))); });
