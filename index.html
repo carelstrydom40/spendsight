@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-ZA">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!--SEC--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M5FBU0dxMLRSZOQGPmMi2ZLo5ZQXRlF+HUWnnE2zdR4=' 'sha256-LmmMmGD1iVm6NfEuKiKCYzvXqK8/4cqOde1Y+eZA2Es=' 'sha256-Vw13gwNDnR3xH8lP8fddx8WvGV+DXla9W6DfrQDI7M8=' 'sha256-IOeEkcYi8Esnv89oZce4Pa8g7NaLWSLioRfMqZf4N+c=' https://cdn.paddle.com https://public.profitwell.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.paddle.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.paddle.com; manifest-src 'self'; connect-src 'self' https://*.paddle.com https://*.profitwell.com; frame-src https://*.paddle.com; base-uri 'none'; form-action 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location}catch(e){}}</script><!--/SEC-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoneyScope: see exactly where your money goes</title>
 <meta name="description" content="MoneyScope reads your bank statements and shows where your money goes: clear totals, charts and a monthly check-up. Your statements never leave your device.">
@@ -342,7 +342,19 @@ try { if (testMode) Paddle.Environment.set('sandbox');
   // after a successful checkout, open the app with the transaction, so the app can fetch its key automatically
   Paddle.Initialize({ token: PADDLE.token, eventCallback: ev => { if (ev && ev.name === 'checkout.completed' && ev.data && ev.data.transaction_id) setTimeout(() => { location.href = new URL('app/?txn=' + ev.data.transaction_id, location.href).href; }, 1500); } });
 } catch (e) {}
-function checkout(plan, code) {
+// Against bots that test stolen cards: the checkout only opens after a real press by a person, not faster than a person could press,
+// and at most 6 times in 10 minutes in one browser. Paddle runs its own fraud checks on every payment as well.
+const ARRIVED = performance.now(); let OPENED = [];
+try { OPENED = JSON.parse(sessionStorage.getItem('ms-co')) || []; } catch (e) {}
+function mayOpen(ev) {
+  if (navigator.webdriver || (ev && !ev.isTrusted) || (ev && performance.now() - ARRIVED < 800)) return false;
+  OPENED = OPENED.filter(t => Date.now() - t < 6e5);
+  if (OPENED.length >= 6) { alert('The checkout was opened many times. Please wait 10 minutes and try again, or email moneyscope.help@gmail.com.'); return false; }
+  OPENED.push(Date.now()); try { sessionStorage.setItem('ms-co', JSON.stringify(OPENED)); } catch (e) {}
+  return true;
+}
+function checkout(plan, code, ev) {
+  if (!mayOpen(ev)) return;
   const c = code && CODES[code], price = c ? codePrice(c) : PADDLE[plan];
   try { Paddle.Checkout.open(Object.assign({ items: [{ priceId: price, quantity: 1 }] }, c ? { discountCode: code } : {}, { settings: { displayMode: 'overlay', theme: 'light', successUrl: new URL('app/?welcome=1', location.href).href } })); }
   catch (e) { location.href = 'app/'; }       // if checkout can't open, the app still works
@@ -355,7 +367,7 @@ document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click'
   document.getElementById('bpv').innerHTML = y ? LOC.by + ' <small>per year</small>' : LOC.bm + ' <small>per month</small>';
   document.getElementById('bbtn').dataset.checkout = y ? 'bizYearly' : 'bizMonthly';
 }));
-document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); checkout(a.dataset.checkout); }));
+document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); checkout(a.dataset.checkout, '', e); }));
 // ---- region: South Africa (rand) or the rest of the world (US dollars). Asked once, remembered; the app reads the same choice.
 let REGION = null; try { REGION = localStorage.getItem('ms-region'); } catch (e) {}
 function setRegion(r, ask) {
@@ -408,11 +420,12 @@ function applyCode(raw) {
   if (!c) { PROMO = null; m.innerHTML = '<span class="bad">That code isn\'t valid. Check the spelling, or start the normal free trial above.</span>'; return; }
   PROMO = code;
   m.innerHTML = '<div class="ok"><b>' + code + ' applied:</b> ' + c.label + '.<br>' + (LOC.cur === 'USD' ? c.first : LOC.gf + ' for your first year (normally ' + LOC.y + '), then ' + LOC.y + ' a year') + '. Yearly plan only. Cancel any time during the trial and you pay nothing.<br><br><a class="btn" href="#" id="promogo">Start your ' + c.trial + '-day free trial →</a></div>';
-  document.getElementById('promogo').addEventListener('click', e => { e.preventDefault(); checkout(c.plan, code); });
+  document.getElementById('promogo').addEventListener('click', e => { e.preventDefault(); checkout(c.plan, code, e); });
 }
 document.getElementById('promolink').addEventListener('click', e => { e.preventDefault(); document.getElementById('promo').classList.add('open'); document.getElementById('promoin').focus(); });
 document.getElementById('promoform').addEventListener('submit', e => { e.preventDefault(); applyCode(document.getElementById('promoin').value); });
-{ const st = new URLSearchParams(location.search).get('start'); if (st === 'business' || st === 'personal') setTimeout(() => checkout(st === 'business' ? 'bizMonthly' : 'monthly'), 600); }
+{ const st = new URLSearchParams(location.search).get('start'); const own = document.referrer.startsWith(location.origin + '/');   // came from a button on our own pages: open the checkout. From anywhere else: show the prices, the visitor presses the button
+  if (st === 'business' || st === 'personal') setTimeout(() => own ? checkout(st === 'business' ? 'bizMonthly' : 'monthly') : document.getElementById('pricing').scrollIntoView(), 600); }
 // links like moneyscope.co.za/?code=GOGO20 fill the code in and jump to pricing
 { const q = new URLSearchParams(location.search).get('code'); if (q) { applyCode(q); setTimeout(() => document.getElementById('pricing').scrollIntoView(), 200); } }
 
