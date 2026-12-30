@@ -1,0 +1,10 @@
+# Cloudflare Pages only (GitHub ignores this file).
+# no-transform: Cloudflare must not rewrite our pages (its email hiding needs a script that our security policy blocks).
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=2592000
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/app/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
